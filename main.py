@@ -9,6 +9,37 @@
 
 ساخت APK: فایل README.md را ببینید (buildozer یا GitHub Actions).
 """
+import os
+import sys
+import traceback
+
+
+def _get_log():
+    """مسیر فایل لاگ راه‌اندازی (قابل خواندن با فایل‌منیجر اندروید)."""
+    try:
+        from android.storage import app_storage_path
+        p = app_storage_path()
+    except Exception:
+        p = os.path.expanduser("~")
+    return os.path.join(p, "goldoil_boot.log")
+
+
+def _log(msg):
+    try:
+        with open(_get_log(), "a", encoding="utf-8") as f:
+            f.write(msg + "\n")
+    except Exception:
+        pass
+
+
+def _excepthook(t, v, tb):
+    _log("[CRASH] " + "".join(traceback.format_exception(t, v, tb)))
+    sys.__excepthook__(t, v, tb)
+
+
+sys.excepthook = _excepthook
+_log("[BOOT] v1.1.5 start")
+
 import re
 import threading
 import time
@@ -36,7 +67,6 @@ Window.clearcolor = (1, 1, 1, 1)
 
 # ---------------- فونت فارسی ----------------
 # اگر پوشه assets نبود، فونت خودکار دانلود می‌شود (نیازی به فایل جانبی نیست).
-import os
 import tempfile
 
 FONT = None
