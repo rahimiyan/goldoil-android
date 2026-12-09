@@ -1,13 +1,14 @@
 name: Build APK
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -19,9 +20,9 @@ jobs:
       - name: Install system deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool \
-            pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 \
-            cmake libffi-dev libssl-dev
+          sudo apt-get install -y openjdk-17-jdk autoconf automake libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev \
+            libssl-dev build-essential ccache git unzip
 
       - name: Install buildozer
         run: |
@@ -37,13 +38,20 @@ jobs:
           key: buildozer-${{ hashFiles('buildozer.spec') }}
 
       - name: Build debug APK
-        run: buildozer -v android debug
+        run: |
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee buildozer.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: buildozer.log
+          if-no-files-found: warn
 
       - name: Verify APK in bin/
-        run: |
-          mkdir -p bin
-          ls -lh bin/
-          test -n "$(ls -A bin/*.apk 2>/dev/null)" || (echo "APK not found in bin/" && exit 1)
+        run: ls -la bin/ && test -n "$(ls bin/*.apk 2>/dev/null)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
