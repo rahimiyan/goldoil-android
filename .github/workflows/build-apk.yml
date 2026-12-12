@@ -10,8 +10,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 120
+runs-on: ubuntu-22.04
+timeout-minutes: 120
+
     steps:
       - uses: actions/checkout@v4
 
@@ -23,9 +24,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk autoconf automake libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev \
-            libssl-dev build-essential ccache git unzip zip lld
+          sudo apt-get install -y openjdk-17-jdk autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev build-essential ccache git unzip zip lld
 
       - name: Install Python build tools & Cython
         run: |
@@ -65,8 +64,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.5-build-${{ github.run_number }}
-          name: GoldOil v1.1.5 (Build ${{ github.run_number }})
           body: "فایل APK نهایی برای نصب روی گوشی Redmi 8"
           files: out/*.apk
-          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
