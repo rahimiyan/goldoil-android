@@ -1,33 +1,68 @@
 [app]
-title = داشبورد طلا و نفت
+
+# (str) Title of your application
+title = GoldOil
+
+# (str) Package name
 package.name = goldoil
-package.domain = ir.gapgpt
 
+# (str) Package domain (needed for android packaging)
+package.domain = org.goldoil
+
+# (str) Source code where the main.py lives
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas,ttf,txt,json
-source.include_patterns = assets/*
 
-version = 1.1.5
+# (list) Source files to include (let empty to include all the files)
+source.include_exts = py,png,jpg,kv,atlas,json
 
-requirements = python3,kivy==2.3.0,requests,urllib3,chardet,idna,certifi,arabic-reshaper,python-bidi
+# (str) Application versioning (method 1)
+version = 0.1
 
+# (list) Application requirements
+# comma separated e.g. requirements = sqlite3,kivy
+requirements = python3,kivy==2.3.0,kivymd==1.2.0,requests,urllib3,chardet,idna,certifi,arabic-reshaper,python-bidi
+
+# (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
 orientation = portrait
+
+# (bool) Indicate if the application should be fullscreen
 fullscreen = 0
 
+#
+# Android specific
+#
+
+# (list) Permissions
+android.permissions = INTERNET,ACCESS_NETWORK_STATE
+
+# (int) Target Android API, should be as high as possible.
 android.api = 33
-android.minapi = 24
-android.archs = arm64-v8a
+
+# (int) Minimum API your APK will support.
+android.minapi = 21
+
+# (str) Android NDK version to use
+android.ndk = 25b
+
+# (bool) If True, then skip trying to update the Android sdk
+# This can be useful to avoid excess Internet downloads or save time
+# when an update is due and you just want to test/build your package
+android.skip_update = False
+
+# (bool) If True, then automatically accept all SDK license
+# agreements. This is intended for automation only
 android.accept_sdk_license = True
-android.permissions = INTERNET, ACCESS_NETWORK_STATE
+
+# (str) The Android arch to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
+android.archs = arm64-v8a
+
+# (bool) enables Android auto backup feature (Android API >=23)
 android.allow_backup = True
-android.wakelock = True
-
-icon.filename = %(source.dir)s/assets/icon.png
-presplash.filename = %(source.dir)s/assets/splash.png
-
-p4a.branch = v2024.01.21
-p4a.bootstrap = sdl2
 
 [buildozer]
+
+# (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
 log_level = 2
-warn_on_root = 0
+
+# (int) Display warning if buildozer is run as root (0 = False, 1 = True)
+warn_on_root = 1
