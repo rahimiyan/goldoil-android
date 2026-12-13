@@ -17,7 +17,10 @@ android.permissions = INTERNET,ACCESS_NETWORK_STATE
 # Target & Architecture
 android.api = 33
 android.minapi = 21
-android.archs = arm64-v8a
+
+# پشتیبانی هم‌زمان از پردازنده‌های 32 بیتی v7 و 64 بیتی v8
+android.archs = armeabi-v7a, arm64-v8a
+
 android.accept_sdk_license = True
 
 [buildozer]
