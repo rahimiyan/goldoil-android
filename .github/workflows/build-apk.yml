@@ -32,15 +32,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jdk autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev build-essential ccache git unzip zip lld
 
-      - name: Verify Java and Environment
-        run: |
-          echo "JAVA_HOME=$JAVA_HOME"
-          java -version
-
-      - name: Install Python build tools and Cython
+      - name: Install Python build tools
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          python -m pip install "cython<3.0" virtualenv "buildozer==1.5.0"
+          python -m pip install "cython<3.0" virtualenv "buildozer==1.5.0" "python-for-android==2024.1.21"
 
       - name: Build APK
         run: |
